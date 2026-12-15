@@ -7,17 +7,37 @@ pygame.display.set_caption("Grow the Snake")
 
 clock = pygame.time.Clock()
 
+
+#defining grid size
+cell_size = 20
+grid_width = 800 // cell_size
+grid_height = 600 // cell_size
+
+snake = [(20, 15), (19, 15), (18, 15)]
+
+
 while True: 
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             pygame.quit()
             exit()
 
-    screen.fill((0, 0, 0))  # Fill the screen with black
+    screen.fill((0, 0, 0))
 
-    # Update game logic here
 
-    pygame.display.flip()  # Update the display
-    clock.tick(60)  # Limit the frame rate to 60 FPS
+    #grid lines
+    for x in range(0, 800, cell_size):
+        pygame.draw.line(screen, (40, 40, 40), (x, 0), (x, 600))
+    for y in range(0, 600, cell_size):
+        pygame.draw.line(screen, (40, 40, 40), (0, y), (800, y))
 
+    #snake
+    for segment in snake:
+         pygame.draw.rect(
+              screen, (0, 255, 0), pygame.Rect(segment[0] * cell_size, segment[1] * cell_size, cell_size, cell_size)
+         )
+
+    # update game logic here
+    pygame.display.flip()
+    clock.tick(60)
 pygame.quit()
